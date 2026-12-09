@@ -28,11 +28,11 @@ Use code **DCUBE30** with the following bundles to **save upto 38%**
 
 ## Organized Kubernetes & CKA Learning
 
-If you Looking for an organized way to learn Kubernetes and prepare for the CKA exam with practice questions? 
+If you Looking for an organized way to learn Kubernetes and prepare for the CKA exam with practice questions?
 
-> Check out our [Complete CKA Certification Course](https://courses.devopscube.com/p/cka-complete-prep-course-practice-tests). 
+> Check out our [Complete CKA Certification Course](https://courses.devopscube.com/p/cka-complete-prep-course-practice-tests).
 
-It includes illustrations, hands-on exercises, real-world examples, and dedicated Discord support. 
+It includes illustrations, hands-on exercises, real-world examples, and dedicated Discord support.
 
 > [!NOTE]
 >⌛ For a lmited time, use code **DCUBE30** to get 30% OFF today!
@@ -40,4 +40,3 @@ It includes illustrations, hands-on exercises, real-world examples, and dedicate
 ## Kubernetes Learning Roadmap
 
 If you are learning Kubernetes, check out the [kubernetes Learning Roadmap](https://github.com/techiescamp/kubernetes-learning-path)
-

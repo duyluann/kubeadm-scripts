@@ -19,7 +19,7 @@ sudo kubeadm config images pull
 # Initialize kubeadm based on PUBLIC_IP_ACCESS
 
 if [[ "$PUBLIC_IP_ACCESS" == "false" ]]; then
-    
+
     CONTROL_PLANE_PRIVATE_IP=$(ip addr show eth1 | awk '/inet / {print $2}' | cut -d/ -f1)
     sudo kubeadm init --apiserver-advertise-address="$CONTROL_PLANE_PRIVATE_IP" --apiserver-cert-extra-sans="$CONTROL_PLANE_PRIVATE_IP" --pod-network-cidr="$POD_CIDR" --node-name "$NODENAME" --ignore-preflight-errors Swap
 

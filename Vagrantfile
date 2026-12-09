@@ -5,7 +5,7 @@ Vagrant.configure("2") do |config|
       echo "10.0.0.11  node01" >> /etc/hosts
       echo "10.0.0.12  node02" >> /etc/hosts
   SHELL
-  
+
   config.vm.define "control-plane" do |control_plane|
     control_plane.vm.box = "bento/ubuntu-22.04"
     control_plane.vm.hostname = "control-plane-node"
@@ -27,6 +27,6 @@ Vagrant.configure("2") do |config|
         vb.cpus = 1
     end
   end
-  
+
   end
 end

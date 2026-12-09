@@ -41,7 +41,7 @@ fi
 if command_exists kubelet; then
     KUBELET_VERSION=$(kubelet --version 2>/dev/null | awk '{print $2}' || echo "unknown")
     print_status 0 "kubelet: $KUBELET_VERSION"
-    
+
     # Check kubelet status
     if systemctl is-active --quiet kubelet; then
         echo -e "  ${GREEN}→${NC} Status: Running"
@@ -66,14 +66,14 @@ echo "=== Container Runtime ==="
 if command_exists crio; then
     CRIO_VERSION=$(crio --version 2>/dev/null | head -n1 | awk '{print $3}' || echo "unknown")
     print_status 0 "CRI-O: $CRIO_VERSION"
-    
+
     # Check CRI-O status
     if systemctl is-active --quiet crio; then
         echo -e "  ${GREEN}→${NC} Status: Running"
     else
         echo -e "  ${RED}→${NC} Status: Not running"
     fi
-    
+
     # Check CRI-O socket
     if [ -S /run/crio/crio.sock ]; then
         echo -e "  ${GREEN}→${NC} Socket: /run/crio/crio.sock (exists)"
@@ -98,7 +98,7 @@ echo "=== CRI Tools ==="
 if command_exists crictl; then
     CRICTL_VERSION=$(crictl --version 2>/dev/null | awk '{print $3}' || echo "unknown")
     print_status 0 "crictl: $CRICTL_VERSION"
-    
+
     # Check crictl config
     if [ -f /etc/crictl.yaml ]; then
         echo -e "  ${GREEN}→${NC} Config: /etc/crictl.yaml (exists)"
@@ -107,12 +107,12 @@ if command_exists crictl; then
     else
         echo -e "  ${YELLOW}→${NC} Config: /etc/crictl.yaml (missing)"
     fi
-    
+
     # Try to get runtime info
     echo -e "\n  Testing crictl connectivity..."
     if sudo crictl info >/dev/null 2>&1; then
         echo -e "  ${GREEN}→${NC} crictl can communicate with CRI-O"
-        
+
         # Get some basic stats
         RUNNING_CONTAINERS=$(sudo crictl ps -q 2>/dev/null | wc -l)
         TOTAL_IMAGES=$(sudo crictl images -q 2>/dev/null | wc -l)
@@ -184,14 +184,14 @@ echo ""
 echo "=== Cluster Status ==="
 if [ -f /etc/kubernetes/admin.conf ]; then
     print_status 0 "Cluster: Initialized (admin.conf exists)"
-    
+
     if command_exists kubectl && [ -f "$HOME/.kube/config" ]; then
         echo -e "\n  Cluster Info:"
         kubectl cluster-info 2>/dev/null || echo -e "  ${YELLOW}→${NC} Cannot connect to cluster"
-        
+
         echo -e "\n  Node Status:"
         kubectl get nodes 2>/dev/null || echo -e "  ${YELLOW}→${NC} Cannot get nodes"
-        
+
         echo -e "\n  System Pods:"
         kubectl get pods -n kube-system 2>/dev/null || echo -e "  ${YELLOW}→${NC} Cannot get pods"
     fi

@@ -132,7 +132,7 @@ spec:
     spec:
       hostNetwork: true
       containers:
-      - command: 
+      - command:
         - /metrics-server
         - --cert-dir=/tmp
         - --secure-port=4443
