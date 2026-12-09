@@ -106,5 +106,17 @@
     "seen": 1796800363.9900434,
     "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
     "semantic_hash": ""
+  },
+  ".github/workflows/pre-commit-autoupdate.yaml": {
+    "mtime": 1796800601.4239395,
+    "seen": 1796800603.9716127,
+    "ast_hash": "357f39bfb694c26b8614442ffd155492",
+    "semantic_hash": ""
+  },
+  ".github/workflows/pre-commit-ci.yaml": {
+    "mtime": 1796800601.4239395,
+    "seen": 1796800603.9716167,
+    "ast_hash": "a7db71f1d6774d4dc0edc070f520ca47",
+    "semantic_hash": ""
   }
 }
